@@ -156,5 +156,12 @@ namespace Castle.ActiveRecord.Framework.Internal
 		/// </summary>
 		/// <param name="model">The model.</param>
 		void VisitJoinedTable(JoinedTableModel model);
-	}
+
+
+        /// <summary>
+        /// Visits the dynamic component configuration.
+        /// </summary>
+        /// <param name="model">The model.</param>
+        void VisitDynamicComponent(DynamicComponentModel model);
+    }
 }

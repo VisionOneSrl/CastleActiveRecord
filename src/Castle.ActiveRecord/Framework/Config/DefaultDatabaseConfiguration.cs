@@ -67,7 +67,8 @@ namespace Castle.ActiveRecord.Framework.Config
 				case DatabaseType.MySql5:
 					return Configure<MySqlDataDriver, MySQL5Dialect>();
 				case DatabaseType.Firebird:
-					return Configure<FirebirdDriver, FirebirdDialect>(Firebird());
+					throw new NotSupportedException("il provider firebird non è supportato");
+					//return Configure<FirebirdDriver, FirebirdDialect>(Firebird());
 				case DatabaseType.PostgreSQL:
 					return Configure<NpgsqlDriver, PostgreSQLDialect>();
 				case DatabaseType.PostgreSQL81:

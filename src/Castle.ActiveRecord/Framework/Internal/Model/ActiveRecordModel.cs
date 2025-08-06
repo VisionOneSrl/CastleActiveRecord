@@ -83,8 +83,9 @@ namespace Castle.ActiveRecord.Framework.Internal
 		private readonly IList<PropertyInfo> notMappedProperties = new List<PropertyInfo>();
 		private readonly IList<CompositeUserTypeModel> compositeUserType = new List<CompositeUserTypeModel>();
 		private readonly IList<IValidator> validators = new List<IValidator>();
+        private readonly IList<DynamicComponentModel> dynamicComponents = new List<DynamicComponentModel>();
 
-		private readonly IDictionary<string, object> extendedProperties =
+        private readonly IDictionary<string, object> extendedProperties =
 			new Dictionary<string, object>(StringComparer.InvariantCultureIgnoreCase);
 
 		private readonly IDictionary<string, PropertyModel> propertyDictionary = 
@@ -102,11 +103,14 @@ namespace Castle.ActiveRecord.Framework.Internal
 		private readonly IDictionary<string, HasAndBelongsToManyModel> hasAndBelongsToManyDictionary =
 			new Dictionary<string, HasAndBelongsToManyModel>(StringComparer.InvariantCultureIgnoreCase);
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="ActiveRecordModel"/> class.
-		/// </summary>
-		/// <param name="type">The type.</param>
-		public ActiveRecordModel(Type type)
+        private readonly IDictionary<string, DynamicComponentModel> dynamicComponentDictionary =
+			new Dictionary<string, DynamicComponentModel>(StringComparer.InvariantCultureIgnoreCase);
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ActiveRecordModel"/> class.
+        /// </summary>
+        /// <param name="type">The type.</param>
+        public ActiveRecordModel(Type type)
 		{
 			this.type = type;
 		}
@@ -467,12 +471,21 @@ namespace Castle.ActiveRecord.Framework.Internal
 			get { return extendedProperties; }
 		}
 
-		/// <summary>
-		/// Gets the property dictionary. Used to provide fast access 
-		/// to a <see cref="PropertyModel"/> based on the property name.
-		/// </summary>
-		/// <value>The property dictionary.</value>
-		public IDictionary<string, PropertyModel> PropertyDictionary
+        /// <summary>
+        /// Gets all the dynamic components
+        /// </summary>
+        /// <value>The dynamic components.</value>
+        public IList<DynamicComponentModel> DynamicComponents
+        {
+            get { return dynamicComponents; }
+        }
+
+        /// <summary>
+        /// Gets the property dictionary. Used to provide fast access 
+        /// to a <see cref="PropertyModel"/> based on the property name.
+        /// </summary>
+        /// <value>The property dictionary.</value>
+        public IDictionary<string, PropertyModel> PropertyDictionary
 		{
 			get { return propertyDictionary; }
 		}
@@ -517,12 +530,23 @@ namespace Castle.ActiveRecord.Framework.Internal
 			get { return hasAndBelongsToManyDictionary; }
 		}
 
-		/// <summary>
-		/// Used internally register an association between a type and its model
-		/// </summary>
-		/// <param name="arType"></param>
-		/// <param name="model"></param>
-		internal static void Register(Type arType, ActiveRecordModel model)
+
+        /// <summary>
+        /// Dynamic component dictionary. Used to provide fast access 
+        /// to a <see cref="DynamicComponentModel"/> based on the property name.
+        /// </summary>
+        /// <value>The dynamic component dictionary.</value>
+        public IDictionary<string, DynamicComponentModel> DynamicComponentDictionary
+        {
+            get { return dynamicComponentDictionary; }
+        }
+
+        /// <summary>
+        /// Used internally register an association between a type and its model
+        /// </summary>
+        /// <param name="arType"></param>
+        /// <param name="model"></param>
+        internal static void Register(Type arType, ActiveRecordModel model)
 		{
 			type2Model[arType] = model;
 		}

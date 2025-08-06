@@ -70,7 +70,7 @@ namespace Castle.ActiveRecord.Framework
 		/// </summary>
 		public Configuration[] GetAllConfigurations()
 		{
-			HashedSet set = new HashedSet(type2Conf.Values);
+			var set = new HashSet<Configuration>((IEnumerable<Configuration>)type2Conf.Values);
 
 			Configuration[] confs = new Configuration[set.Count];
 
@@ -234,7 +234,7 @@ namespace Castle.ActiveRecord.Framework
 		{
 			lock(sessionFactory)
 			{
-				return sessionFactory.OpenSession(InterceptorFactory.Create());
+				return sessionFactory.WithOptions().Interceptor(InterceptorFactory.Create()).OpenSession();
 			}
 		}
 

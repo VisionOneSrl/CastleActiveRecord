@@ -23,7 +23,7 @@ namespace Castle.ActiveRecord.ByteCode
 
     class ProxyFactory : AbstractProxyFactory 
     {
-		protected static readonly IInternalLogger log = LoggerProvider.LoggerFor(typeof(ProxyFactory));
+		protected static readonly INHibernateLogger log = NHibernateLogger.For(typeof(ProxyFactory));
         private static readonly ProxyGenerator ProxyGenerator = new ProxyGenerator();
 
         protected static ProxyGenerator DefaultProxyGenerator 
@@ -42,7 +42,7 @@ namespace Castle.ActiveRecord.ByteCode
             try
             {
             	var initializer = new LazyInitializer(EntityName, PersistentClass, id, GetIdentifierMethod,
-            	                                      SetIdentifierMethod, ComponentIdType, session);
+            	                                      SetIdentifierMethod, ComponentIdType, session, OverridesEquals);
 
                 object generatedProxy = IsClassProxy
                                             ? ProxyGenerator.CreateClassProxy(PersistentClass, Interfaces, initializer)
@@ -54,7 +54,7 @@ namespace Castle.ActiveRecord.ByteCode
             } 
             catch (Exception e) 
             {
-                log.Error("Creating a proxy instance failed", e);
+                log.Error(e, "Creating a proxy instance failed");
                 throw new HibernateException("Creating a proxy instance failed", e);
             }
         }
@@ -63,12 +63,25 @@ namespace Castle.ActiveRecord.ByteCode
 		/// Returns a proxy capable of field interception.
 		/// </summary>
 		/// <returns></returns>
-        public override object GetFieldInterceptionProxy() 
+        //public override object GetFieldInterceptionProxy() 
+        //{
+        //    var proxyGenerationOptions = new ProxyGenerationOptions();
+        //    var interceptor = new LazyFieldInterceptor();
+        //    proxyGenerationOptions.AddMixinInstance(interceptor);
+        //    return ProxyGenerator.CreateClassProxy(PersistentClass, proxyGenerationOptions, interceptor);
+        //}
+
+        [Obsolete]
+        public override object GetFieldInterceptionProxy(object instanceToWrap)
         {
             var proxyGenerationOptions = new ProxyGenerationOptions();
             var interceptor = new LazyFieldInterceptor();
             proxyGenerationOptions.AddMixinInstance(interceptor);
-            return ProxyGenerator.CreateClassProxy(PersistentClass, proxyGenerationOptions, interceptor);
+
+            if (instanceToWrap != null)
+                return ProxyGenerator.CreateClassProxy(PersistentClass, proxyGenerationOptions, interceptor);
+            else
+                return ProxyGenerator.CreateClassProxyWithTarget(PersistentClass, instanceToWrap, proxyGenerationOptions, interceptor);
         }
     }
 }

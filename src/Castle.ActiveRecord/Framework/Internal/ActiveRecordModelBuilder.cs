@@ -497,8 +497,16 @@ namespace Castle.ActiveRecord.Framework.Internal
 
 						model.CompositeUserType.Add(new CompositeUserTypeModel(prop, prop.PropertyType, propAtt));
 					}
+                    else if (attribute is DynamicComponentAttribute)
+                    {
+                        DynamicComponentAttribute dynamicAtt = (DynamicComponentAttribute)attribute;
+                        var dcModel = new DynamicComponentModel(prop, dynamicAtt);
 
-					if (attribute is CollectionIDAttribute)
+                        model.DynamicComponents.Add(dcModel);
+                        model.DynamicComponentDictionary[prop.Name] = dcModel;
+                    }
+
+                    if (attribute is CollectionIDAttribute)
 					{
 						CollectionIDAttribute propAtt = attribute as CollectionIDAttribute;
 

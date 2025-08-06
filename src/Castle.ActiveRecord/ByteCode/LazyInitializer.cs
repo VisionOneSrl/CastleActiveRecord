@@ -24,8 +24,8 @@ namespace Castle.ActiveRecord.ByteCode
     {
         public LazyInitializer(string entityName, Type persistentClass, object id, 
                                MethodInfo getIdentifierMethod, MethodInfo setIdentifierMethod, 
-                               IAbstractComponentType componentIdType, ISessionImplementor session) : 
-            base(entityName, persistentClass, id, getIdentifierMethod, setIdentifierMethod, componentIdType, session) { }
+                               IAbstractComponentType componentIdType, ISessionImplementor session, bool overrideEquals) : 
+            base(entityName, persistentClass, id, getIdentifierMethod, setIdentifierMethod, componentIdType, session, overrideEquals) { }
 
         /// <summary>
         /// Perform an ImmediateLoad of the actual object for the Proxy.

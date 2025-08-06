@@ -26,7 +26,7 @@ namespace Castle.ActiveRecord.Framework
 	/// </summary>
 	public class HookDispatcher : EmptyInterceptor
 	{
-		private static readonly HookDispatcher instance = new HookDispatcher();
+		public static readonly new EmptyInterceptor Instance = new HookDispatcher();
 
 		/// <summary>
 		/// Initializes a new instance of the <see cref="HookDispatcher"/> class.
@@ -35,14 +35,6 @@ namespace Castle.ActiveRecord.Framework
 		{
 		}
 
-		/// <summary>
-		/// Gets the sole instance.
-		/// </summary>
-		/// <value>The instance.</value>
-		public static HookDispatcher Instance
-		{
-			get { return instance; }
-		}
 
 		/// <summary>
 		/// Called just before an object is initialized
@@ -246,9 +238,9 @@ namespace Castle.ActiveRecord.Framework
 		/// The identifier property of the returned instance
 		/// should be initialized with the given identifier.
 		/// </remarks>
-		public override object Instantiate(System.String entityName, EntityMode entityMode, object id)
+		public override object Instantiate(string clazz, object id)
 		{
-			return null;
+			return base.Instantiate(clazz, id);
 		}
 	}
 }

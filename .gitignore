@@ -1,6 +1,9 @@
 
 /build
 AssemblyInfo.cs
+src/Castle.ActiveRecord.Tests.Model/app.config
+src/Castle.ActiveRecord.Web/app.config
+src/Castle.ActiveRecord/app.config
 
 # Standard VS.NET and ReSharper Foo
 src/*/obj
@@ -11,3 +14,6 @@ _ReSharper*
 *.suo
 *.cache
 * Thumbs.db
+.vs
+packages
+MigrationBackup

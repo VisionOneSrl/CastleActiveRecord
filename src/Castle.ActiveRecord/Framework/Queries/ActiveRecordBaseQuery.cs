@@ -23,6 +23,7 @@ namespace Castle.ActiveRecord
 	using Castle.Core.Logging;
 
 	using NHibernate;
+	using NHibernate.Multi;
 	using ILogger = Core.Logging.ILogger;
 
 	/// <summary>
@@ -121,10 +122,10 @@ namespace Castle.ActiveRecord
 		/// </summary>
 		/// <param name="session">an <c>ISession</c> shared by all queries in the multiquery</param>
 		/// <param name="multiquery">the <c>IMultiQuery</c> that will receive the newly created query</param>
-		internal void AddQuery(ISession session, IMultiQuery multiquery) 
+		internal void AddQuery(ISession session, IQueryBatch multiquery) 
 		{
 			IQuery query = CreateQuery(session);
-			multiquery.Add(query);
+			multiquery.Add(new QueryBatchItem<object>(query));
 		}
 
 		/// <summary>

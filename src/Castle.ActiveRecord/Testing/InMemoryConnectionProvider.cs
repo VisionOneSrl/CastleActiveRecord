@@ -23,23 +23,24 @@ namespace Castle.ActiveRecord.Testing
 	using Castle.ActiveRecord.Framework.Config;
 
 	using NHibernate.Connection;
+    using System.Data.Common;
 
-	/// <summary>
-	/// ConnectionProvider for Sqlite in memory tests, that suppresses closing
-	/// the connection to keep the data until the test is finished.
-	/// </summary>
-	public class InMemoryConnectionProvider : DriverConnectionProvider
+    /// <summary>
+    /// ConnectionProvider for Sqlite in memory tests, that suppresses closing
+    /// the connection to keep the data until the test is finished.
+    /// </summary>
+    public class InMemoryConnectionProvider : DriverConnectionProvider
 	{
 		/// <summary>
 		/// The connection to the database
 		/// </summary>
-		public static IDbConnection Connection = null;
+		public static DbConnection Connection = null;
 
 		/// <summary>
 		/// Called by the framework.
 		/// </summary>
 		/// <returns>A connection to the database</returns>
-		public override IDbConnection GetConnection()
+		public override DbConnection GetConnection()
 		{
 			if (Connection == null)
 				Connection = base.GetConnection();
@@ -51,7 +52,7 @@ namespace Castle.ActiveRecord.Testing
 		/// No-Op.
 		/// </summary>
 		/// <param name="conn">The connection to close.</param>
-		public override void CloseConnection(IDbConnection conn) { }
+		public override void CloseConnection(DbConnection conn) { }
 
 		/// <summary>
 		/// Closes the connection after the tests.

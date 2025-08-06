@@ -277,9 +277,9 @@
       <Project>{DA3F2E47-AB8A-4CEC-9EDE-81DFC029E53F}</Project>
       <Name>Castle.ActiveRecord.Tests-vs2010</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Castle.ActiveRecord\Castle.ActiveRecord-vs2010.csproj">
-      <Project>{652F95D4-86E2-40B6-919D-CFC6E449386B}</Project>
-      <Name>Castle.ActiveRecord-vs2010</Name>
+    <ProjectReference Include="..\Castle.ActiveRecord\Castle.ActiveRecord.csproj">
+      <Project>{652f95d4-86e2-40b6-919d-cfc6e449386b}</Project>
+      <Name>Castle.ActiveRecord</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />

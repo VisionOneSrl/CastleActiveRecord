@@ -115,8 +115,9 @@ namespace Castle.ActiveRecord.Framework.Internal
 				VisitNodes(model.Components);
 				VisitNodes(model.OneToOnes);
 				VisitNodes(model.CompositeUserType);
+				VisitNodes(model.DynamicComponents);
 				Dedent();
-				Append("</join>");
+                Append("</join>");
 				VisitNodes(model.JoinedTables);
 				VisitNodes(model.JoinedClasses);
 				VisitNodes(model.Classes);
@@ -148,7 +149,8 @@ namespace Castle.ActiveRecord.Framework.Internal
 				VisitNodes(model.Components);
 				VisitNodes(model.OneToOnes);
 				VisitNodes(model.CompositeUserType);
-				VisitNodes(model.JoinedTables);
+                VisitNodes(model.DynamicComponents);
+                VisitNodes(model.JoinedTables);
 				VisitNodes(model.JoinedClasses);
 				VisitNodes(model.Classes);
 				Dedent();
@@ -174,7 +176,8 @@ namespace Castle.ActiveRecord.Framework.Internal
 				VisitNodes(model.Components);
 				VisitNodes(model.OneToOnes);
 				VisitNodes(model.CompositeUserType);
-				VisitNodes(model.JoinedTables);
+                VisitNodes(model.DynamicComponents);
+                VisitNodes(model.JoinedTables);
 				VisitNodes(model.JoinedClasses);
 				VisitNodes(model.Classes);
 				Dedent();
@@ -193,7 +196,8 @@ namespace Castle.ActiveRecord.Framework.Internal
 				VisitNodes(model.Components);
 				VisitNodes(model.OneToOnes);
 				VisitNodes(model.CompositeUserType);
-				Dedent();
+                VisitNodes(model.DynamicComponents);
+                Dedent();
 			}
 			else
 			{
@@ -236,7 +240,8 @@ namespace Castle.ActiveRecord.Framework.Internal
 				VisitNodes(model.OneToOnes);
 				VisitNodes(model.JoinedTables);
 				VisitNodes(model.CompositeUserType);
-				VisitNodes(model.JoinedClasses);
+                VisitNodes(model.DynamicComponents);
+                VisitNodes(model.JoinedClasses);
 				VisitNodes(model.Classes);
 				Dedent();
 				Append("</class>");
@@ -828,7 +833,32 @@ namespace Castle.ActiveRecord.Framework.Internal
 			EndWriteProperty();
 		}
 
-		private bool AppliesToCurrentTable(WithAccessOptionalTableAttribute access)
+        ///  <dynamic-component name="CustomFields">
+        ///     <property name = "_Ext" type="AnsiString" length="10" />
+        ///  </dynamic-component>
+        public override void VisitDynamicComponent(DynamicComponentModel model)
+        {
+            // generate the xml only if properties are added to this model
+            if (model.Properties.Count > 0)
+            {
+                AppendStartTag("dynamic-component", MakeAtt("name", model.Property.Name));
+                Ident();
+                foreach (var property in model.Properties)
+                {
+                    var att = property.PropertyAtt;
+
+                    WriteProperty(property.PropertyName, property.PropertyType, att.AccessString,
+                              att.ColumnType, att.Insert,
+                              att.Update, att.Lazy, att.Formula, att.Column,
+                              att.Length, att.NotNull, att.Unique, att.UniqueKey, att.SqlType, att.Index, att.Check, att.Default,
+                              att.OptimisticLock);
+                }
+                Dedent();
+                Append("</dynamic-component>");
+            }
+        }
+
+        private bool AppliesToCurrentTable(WithAccessOptionalTableAttribute access)
 		{
 			return access.Table == currentTable;
 		}
@@ -1365,8 +1395,20 @@ namespace Castle.ActiveRecord.Framework.Internal
 		{
 			if (tuplizer != null)
 			{
-				AppendF("<tuplizer class=\"{0}\" entity-mode=\"{1}\" />", MakeTypeName(tuplizer), EntityModeHelper.ToString(EntityMode.Poco));
+				AppendF("<tuplizer class=\"{0}\" entity-mode=\"{1}\" />", MakeTypeName(tuplizer), EntityModeToString(EntityMode.Poco));
 			}
+		}
+
+		public static string EntityModeToString(EntityMode entityMode)
+		{
+			switch (entityMode)
+			{
+				case EntityMode.Poco:
+					return "poco";
+				case EntityMode.Map:
+					return "dynamic-map";
+			}
+			return null;
 		}
 
 		#region Xml generations members

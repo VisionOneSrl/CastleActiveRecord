@@ -140,7 +140,7 @@ namespace Castle.ActiveRecord.Framework.Scopes
 		{
 			ISession session = key2Session[key];
 			if (session != null && FlushAction != FlushAction.Never)
-				if (session.Transaction == null || !session.Transaction.IsActive)
+				if (session.GetCurrentTransaction() == null || !session.GetCurrentTransaction().IsActive)
 					session.BeginTransaction();
 			return key2Session[key];
 		}
@@ -166,7 +166,8 @@ namespace Castle.ActiveRecord.Framework.Scopes
 		/// <returns>the newly created session</returns>
 		public virtual ISession OpenSession(ISessionFactory sessionFactory, IInterceptor interceptor)
 		{
-			ISession session = sessionFactory.OpenSession(interceptor);
+			ISession session = sessionFactory.WithOptions().Interceptor(interceptor).OpenSession();
+
 			SetFlushMode(session);
 
 			if (FlushAction != FlushAction.Never)
@@ -222,7 +223,7 @@ namespace Castle.ActiveRecord.Framework.Scopes
 				}
 				finally
 				{
-					var tx = session.Transaction;
+					var tx = session.GetCurrentTransaction();
 					if (session.IsConnected && session.Connection.State == ConnectionState.Open &&
 						tx != null && tx.IsActive && !(tx.WasCommitted || tx.WasRolledBack))
 					{
@@ -268,7 +269,7 @@ namespace Castle.ActiveRecord.Framework.Scopes
 			}
 			else if (FlushAction == FlushAction.Never)
 			{
-				session.FlushMode = FlushMode.Never;
+				session.FlushMode = FlushMode.Manual;
 			}
 			else if (FlushAction == FlushAction.Config)
 			{
@@ -277,7 +278,7 @@ namespace Castle.ActiveRecord.Framework.Scopes
 					FlushMode.Auto :
                     (behaviour == DefaultFlushType.Leave) ?
 					FlushMode.Commit :
-                    FlushMode.Never;
+                    FlushMode.Manual;
 			}
 		}
 

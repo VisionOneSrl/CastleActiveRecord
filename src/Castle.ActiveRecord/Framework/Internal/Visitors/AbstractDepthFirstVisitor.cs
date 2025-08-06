@@ -83,7 +83,8 @@ namespace Castle.ActiveRecord.Framework.Internal
 			VisitNodes(model.Hilos);
 			VisitNodes(model.Components);
 			VisitNodes(model.CompositeUserType);
-		}
+            VisitNodes(model.DynamicComponents);
+        }
 
 		/// <summary>
 		/// Visits the primary key.
@@ -264,13 +265,22 @@ namespace Castle.ActiveRecord.Framework.Internal
 		{
 		}
 
-		/// <summary>
-		/// Guesses the type of the other end.
-		/// </summary>
-		/// <param name="type">The type.</param>
-		/// <param name="propertyType">Type of the property.</param>
-		/// <returns></returns>
-		public static Type GuessType(Type type, Type propertyType)
+        /// <summary>
+        /// Visits the dynamic component configuration.
+        /// </summary>
+        /// <param name="model">The model.</param>
+        public virtual void VisitDynamicComponent(DynamicComponentModel model)
+        {
+
+        }
+
+        /// <summary>
+        /// Guesses the type of the other end.
+        /// </summary>
+        /// <param name="type">The type.</param>
+        /// <param name="propertyType">Type of the property.</param>
+        /// <returns></returns>
+        public static Type GuessType(Type type, Type propertyType)
 		{
 			Type otherend = type;
 

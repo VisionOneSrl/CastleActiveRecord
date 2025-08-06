@@ -17,7 +17,7 @@ namespace Castle.ActiveRecord.Framework.Internal
 	using System;
 	using System.Collections.Generic;
 	using System.Reflection;
-
+	
 	using Castle.ActiveRecord;
 
 	/// <summary>

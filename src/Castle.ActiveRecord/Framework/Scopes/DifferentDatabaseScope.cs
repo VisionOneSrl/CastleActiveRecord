@@ -17,8 +17,8 @@ namespace Castle.ActiveRecord.Framework.Scopes
 	using System;
 	using System.Collections.Generic;
 	using System.Data;
-
-	using NHibernate;
+    using System.Data.Common;
+    using NHibernate;
 
 	/// <summary>
 	/// Still very experimental and it's not bullet proof
@@ -26,7 +26,7 @@ namespace Castle.ActiveRecord.Framework.Scopes
 	/// </summary>
 	public class DifferentDatabaseScope : AbstractScope
 	{
-		private readonly IDbConnection connection;
+		private readonly DbConnection connection;
 		private readonly SessionScope parentSimpleScope;
 		private readonly TransactionScope parentTransactionScope;
         private bool hasSessionError;
@@ -35,7 +35,7 @@ namespace Castle.ActiveRecord.Framework.Scopes
 		/// Initializes a new instance of the <see cref="DifferentDatabaseScope"/> class.
 		/// </summary>
 		/// <param name="connection">The connection.</param>
-		public DifferentDatabaseScope(IDbConnection connection) : this(connection, FlushAction.Auto)
+		public DifferentDatabaseScope(DbConnection connection) : this(connection, FlushAction.Auto)
 		{
 		}
 
@@ -44,7 +44,7 @@ namespace Castle.ActiveRecord.Framework.Scopes
 		/// </summary>
 		/// <param name="connection">The connection.</param>
 		/// <param name="flushAction">The flush action.</param>
-		public DifferentDatabaseScope(IDbConnection connection, FlushAction flushAction) : base(flushAction, SessionScopeType.Custom)
+		public DifferentDatabaseScope(DbConnection connection, FlushAction flushAction) : base(flushAction, SessionScopeType.Custom)
 		{
 			if (connection == null) throw new ArgumentNullException("connection");
 
@@ -185,7 +185,7 @@ namespace Castle.ActiveRecord.Framework.Scopes
 		/// <returns>the newly created session</returns>
 		public override ISession OpenSession(ISessionFactory sessionFactory, IInterceptor interceptor)
 		{
-			return sessionFactory.OpenSession(connection, interceptor);
+			return sessionFactory.WithOptions().Connection(connection).Interceptor(interceptor).OpenSession();
 		}
 
 		/// <summary>

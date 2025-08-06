@@ -46,7 +46,7 @@ namespace Castle.ActiveRecord
 		private ConversationFlushMode flushMode;
 
 		private bool _isCanceled = false;
-		private Dictionary<ISessionFactory, ISession> openedSessions = new Dictionary<ISessionFactory,ISession>();
+		protected Dictionary<ISessionFactory, ISession> openedSessions = new Dictionary<ISessionFactory,ISession>();
 
 		/// <inheritDoc />
 		public void Dispose()
@@ -54,17 +54,17 @@ namespace Castle.ActiveRecord
 			ClearSessions();
 		}
 
-		private void ClearSessions()
+		protected virtual void ClearSessions()
 		{
 			foreach (var session in openedSessions.Values)
 			{
 				if (_isCanceled)
-					session.Transaction.Rollback();
+					session.GetCurrentTransaction().Rollback();
 				else
 				{
 					if (flushMode != ConversationFlushMode.Explicit)
 						session.Flush();
-					session.Transaction.Commit();
+					session.GetCurrentTransaction().Commit();
 				}
 
 				session.Dispose();
@@ -148,7 +148,7 @@ namespace Castle.ActiveRecord
 		}
 
 		/// <inheritDoc />
-		public ISession GetSession(ISessionFactory factory, IInterceptor interceptor)
+		public virtual ISession GetSession(ISessionFactory factory, IInterceptor interceptor)
 		{
 			AssertNotCanceled();
 			if (!openedSessions.ContainsKey(factory))
@@ -168,14 +168,14 @@ namespace Castle.ActiveRecord
 			}
 		}
 
-		private void CreateSession(ISessionFactory factory, IInterceptor interceptor)
+		protected virtual void CreateSession(ISessionFactory factory, IInterceptor interceptor)
 		{
-			var session = factory.OpenSession(interceptor);
+			var session = factory.WithOptions().Interceptor(interceptor).OpenSession();
 			session.BeginTransaction();
 			session.FlushMode =
 				flushMode == ConversationFlushMode.Automatic ? NHibernate.FlushMode.Auto :
 				flushMode == ConversationFlushMode.OnClose ? NHibernate.FlushMode.Commit :
-				NHibernate.FlushMode.Never;
+				NHibernate.FlushMode.Manual;
 			openedSessions.Add(factory,session);
 		}
 

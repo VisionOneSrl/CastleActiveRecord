@@ -80,7 +80,7 @@ namespace Castle.ActiveRecord.Queries
 		public object Execute(ISession session)
 		{
 			// create a multi-query
-			IMultiQuery multiQuery = session.CreateMultiQuery();
+			var multiQuery = session.CreateQueryBatch();
 			foreach (ActiveRecordBaseQuery arQuery in _queryList)
 			{
 				// rule: if a query implements InternalExecute, it will fail
@@ -94,7 +94,13 @@ namespace Castle.ActiveRecord.Queries
 				arQuery.AddQuery(session, multiQuery);
 			}
 			// execute multiquery
-			object resultSetArray = multiQuery.List();
+			multiQuery.Execute();
+			object[] resultSetArray = new object[_queryList.Count];
+
+			for(int i=0; i < _queryList.Count;i++)
+			{
+				resultSetArray[i] = multiQuery.GetResult<object>(i);
+			}
 			return resultSetArray;
 		}
 

@@ -15,9 +15,15 @@
 namespace Castle.ActiveRecord.Framework
 {
 	using System;
+	using System.Data.Common;
+	using System.Linq;
 	using System.Linq.Expressions;
+	using System.Threading;
+	using System.Threading.Tasks;
 	using NHibernate;
 	using NHibernate.Engine;
+	using NHibernate.Multi;
+	using NHibernate.Type;
 
 	/// <summary>
 	/// Wraps a NHibernate.IStatelessSession and provides an interface of type
@@ -61,7 +67,7 @@ namespace Castle.ActiveRecord.Framework
 
 		public ITransaction Transaction
 		{
-			get { return statelessSession.Transaction; }
+			get { return statelessSession.GetCurrentTransaction(); }
 		}
 
 		public ITransaction BeginTransaction()
@@ -272,12 +278,12 @@ namespace Castle.ActiveRecord.Framework
 			throw new NotWrappedException();
 		}
 
-		public IMultiCriteria CreateMultiCriteria()
+		public IQueryBatch CreateMultiCriteria()
 		{
 			throw new NotWrappedException();
 		}
 
-		public IMultiQuery CreateMultiQuery()
+		public IQueryBatch CreateMultiQuery()
 		{
 			throw new NotWrappedException();
 		}
@@ -539,6 +545,8 @@ namespace Castle.ActiveRecord.Framework
 			get { throw new NotWrappedException(); }
 		}
 
+		DbConnection ISession.Connection => throw new NotImplementedException();
+
 		public void Update(object obj, object id)
 		{
 			throw new NotWrappedException();
@@ -563,6 +571,313 @@ namespace Castle.ActiveRecord.Framework
 		public void Dispose()
 		{
 			statelessSession.Dispose();
+		}
+
+		public T Merge<T>(T entity) where T : class
+		{
+			throw new InvalidOperationException("Non supportato in un StatelessSession");
+		}
+
+		public T Merge<T>(string entityName, T entity) where T : class
+		{
+			throw new InvalidOperationException("Non supportato in un StatelessSession");
+		}
+
+		public IQueryOver<T, T> QueryOver<T>(string entityName) where T : class
+		{
+			return statelessSession.QueryOver<T>();
+		}
+
+		public IQueryOver<T, T> QueryOver<T>(string entityName, Expression<Func<T>> alias) where T : class
+		{
+			return statelessSession.QueryOver<T>(alias);
+		}
+
+		public Task FlushAsync(CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<bool> IsDirtyAsync(CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task EvictAsync(object obj, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<object> LoadAsync(Type theType, object id, LockMode lockMode, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<object> LoadAsync(string entityName, object id, LockMode lockMode, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<object> LoadAsync(Type theType, object id, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<T> LoadAsync<T>(object id, LockMode lockMode, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<T> LoadAsync<T>(object id, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<object> LoadAsync(string entityName, object id, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task LoadAsync(object obj, object id, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task ReplicateAsync(object obj, ReplicationMode replicationMode, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task ReplicateAsync(string entityName, object obj, ReplicationMode replicationMode, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<object> SaveAsync(object obj, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task SaveAsync(object obj, object id, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<object> SaveAsync(string entityName, object obj, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task SaveAsync(string entityName, object obj, object id, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task SaveOrUpdateAsync(object obj, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task SaveOrUpdateAsync(string entityName, object obj, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task SaveOrUpdateAsync(string entityName, object obj, object id, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task UpdateAsync(object obj, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task UpdateAsync(object obj, object id, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task UpdateAsync(string entityName, object obj, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task UpdateAsync(string entityName, object obj, object id, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<object> MergeAsync(object obj, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<object> MergeAsync(string entityName, object obj, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<T> MergeAsync<T>(T entity, CancellationToken cancellationToken = default) where T : class
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<T> MergeAsync<T>(string entityName, T entity, CancellationToken cancellationToken = default) where T : class
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task PersistAsync(object obj, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task PersistAsync(string entityName, object obj, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task DeleteAsync(object obj, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task DeleteAsync(string entityName, object obj, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<int> DeleteAsync(string query, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<int> DeleteAsync(string query, object value, IType type, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<int> DeleteAsync(string query, object[] values, IType[] types, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task LockAsync(object obj, LockMode lockMode, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task LockAsync(string entityName, object obj, LockMode lockMode, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task RefreshAsync(object obj, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task RefreshAsync(object obj, LockMode lockMode, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<IQuery> CreateFilterAsync(object collection, string queryString, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<object> GetAsync(Type clazz, object id, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<object> GetAsync(Type clazz, object id, LockMode lockMode, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<object> GetAsync(string entityName, object id, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<T> GetAsync<T>(object id, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<T> GetAsync<T>(object id, LockMode lockMode, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<string> GetEntityNameAsync(object obj, CancellationToken cancellationToken = default)
+		{
+			throw new NotImplementedException();
+		}
+
+		public ISharedSessionBuilder SessionWithOptions()
+		{
+			throw new NotImplementedException();
+		}
+
+		DbConnection ISession.Disconnect()
+		{
+			throw new NotImplementedException();
+		}
+
+		public void Reconnect(DbConnection connection)
+		{
+			throw new NotImplementedException();
+		}
+
+		DbConnection ISession.Close()
+		{
+			throw new NotImplementedException();
+		}
+
+		public void Save(string entityName, object obj, object id)
+		{
+			throw new NotImplementedException();
+		}
+
+		public void SaveOrUpdate(string entityName, object obj, object id)
+		{
+			throw new NotImplementedException();
+		}
+
+		public void Update(string entityName, object obj, object id)
+		{
+			throw new NotImplementedException();
+		}
+
+		public void JoinTransaction()
+		{
+			throw new NotImplementedException();
+		}
+
+		public IQueryable<T> Query<T>()
+		{
+			throw new NotImplementedException();
+		}
+
+		public IQueryable<T> Query<T>(string entityName)
+		{
+			throw new NotImplementedException();
+		}
+
+		[Obsolete]
+		IMultiQuery ISession.CreateMultiQuery()
+		{
+			throw new NotImplementedException();
+		}
+
+		[Obsolete]
+		IMultiCriteria ISession.CreateMultiCriteria()
+		{
+			throw new NotImplementedException();
 		}
 
 		#endregion

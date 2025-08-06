@@ -213,7 +213,7 @@ namespace Castle.ActiveRecord
 		/// <returns>the newly created session</returns>
 		public override ISession OpenSession(ISessionFactory sessionFactory, IInterceptor interceptor)
 		{
-			ISession session = sessionFactory.OpenSession(interceptor);
+			ISession session = sessionFactory.WithOptions().Interceptor(interceptor).OpenSession();
 			SetFlushMode(session);
 			session.BeginTransaction(isolationLevel);
 

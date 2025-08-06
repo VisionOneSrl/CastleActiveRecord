@@ -16,6 +16,7 @@ namespace Castle.ActiveRecord.Framework
 {
 	using System;
 	using System.Collections;
+	using System.Collections.Generic;
 	using Iesi.Collections;
 
 	/// <summary>
@@ -102,7 +103,7 @@ namespace Castle.ActiveRecord.Framework
 			// entityIndex was specified, or if distinct was chosen.
 			if (distinct || entityIndex != -1)
 			{
-				Set set = (distinct ? new ListSet() : null);
+				ISet<object> set = (distinct ? new HashSet<object>() : null);
 
 				ICollection collection = list as ICollection;
 
@@ -162,7 +163,7 @@ namespace Castle.ActiveRecord.Framework
 		{
 			// we only need to perform an additional processing if 
 			// distinct was chosen.
-			Set set = (distinct ? new ListSet() : null);
+			ISet<object> set = (distinct ? new HashSet<object>() : null);
 
 			ICollection coll = list as ICollection;
 			IList newList = coll != null ? new ArrayList(coll.Count) : new ArrayList();

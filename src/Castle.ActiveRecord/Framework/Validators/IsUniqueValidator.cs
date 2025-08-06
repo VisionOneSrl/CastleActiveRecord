@@ -81,7 +81,7 @@ namespace Castle.ActiveRecord.Framework.Validators
 			else
 			{
 				originalMode = ActiveRecordBase.holder.CreateSession(instanceType).FlushMode;
-				ActiveRecordBase.holder.CreateSession(instanceType).FlushMode = FlushMode.Never;
+				ActiveRecordBase.holder.CreateSession(instanceType).FlushMode = FlushMode.Manual;
 			}
 
 			try
